@@ -33,4 +33,3 @@ user_guide_src/cilexer/pycilexer.egg-info/*
 # Berisi dokumen pribadi (mis. formulir KIP-Kuliah) - jangan masuk git
 /upload/*
 !/upload/.gitkeep
-/assets/images/users/nanana.jpg
