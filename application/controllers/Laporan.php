@@ -41,18 +41,18 @@ class Laporan extends CI_Controller
 
 	function getDataSelect(){
 		$data = json_decode(file_get_contents('php://input'), true);
-		// print_r($data['id']);die();
 		$res = $this->Laporan_model->getLaporan($data['id']);
+		$session = session();
+		if($session['LEVEL']=='PEMOHON' && ($res === array() || $res[0]->IDPELAPOR != $session['IDPENGGUNA'])){
+			show_error('Anda tidak memiliki akses ke data ini.', 403, 'Akses ditolak');
+		}
 		echo json_encode($res);
 	}
 	function delete(){
+		cek_level('ADMIN');
 		$data = json_decode(file_get_contents('php://input'), true);
 		$data = array( 'IDLAPDINAS' => $data['id']);
 		$res = $this->Laporan_model->deleteLaporan($data); echo $res;
-	}
-	function selectPerintah(){
-		$res = $this->Laporan_model->getSelectPerintah();
-		echo json_encode($res);
 	}
 }
 ?>

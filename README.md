@@ -52,5 +52,5 @@ Jika folder atau pengaturan database berbeda, sesuaikan `application/config/conf
 ## Catatan
 
 - NIP, alamat, nomor HP, dan email di dump SQL telah disamarkan. File unggahan tidak disertakan, jadi tautan PDF pada data contoh tidak dapat dibuka.
-- **Jangan dipasang di server publik.** Proyek ini diarsipkan apa adanya dan masih memiliki celah: SQL injection, password tanpa hash, dan halaman admin yang belum dibatasi per level di sisi server.
-- Bug yang diketahui: lama perjalanan di surat selalu "1 Hari", dan query dropdown peserta bisa gagal di Linux karena perbedaan huruf besar/kecil alias tabel.
+- **Belum siap untuk server publik.** Masih belum ada: perlindungan CSRF, escape output (XSS), pembatasan percobaan login, dan pengamanan akses langsung ke `upload/`. Ganti juga password akun contoh.
+- Punya database dari dump lama (password teks biasa)? Cadangkan dulu, lalu jalankan sekali dari folder proyek: `php index.php Migrasi password`

@@ -35,7 +35,6 @@
                 PASSWORD    :res[0]['PASSWORD'],
                 USERNAME    :res[0]['USERNAME'],
             };
-            console.log(res);
             ko.mapping.fromJS(res, material.Recordmaterial);
             material.Mode("Update");
         });
@@ -64,7 +63,7 @@
                 }
             } else {
                 swal({ title: "Warning!",
-                    text: "Data Field Nama Sama!",
+                    text: res.result,
                     icon: "warning",
                 });
             }
@@ -175,7 +174,7 @@
                 <div class="col-md-6 margMin">
                     <div class="form-group ">
                         <label class="control-label">PASSWORD</label>
-                        <input type="text" name="txtPASSWORD" data-bind="value:PASSWORD" id="" required="" class="form-control"> 
+                        <input type="password" autocomplete="new-password" name="txtPASSWORD" data-bind="value:PASSWORD, attr:{placeholder: material.Mode() == 'Update' ? 'Kosongkan jika tidak diubah' : ''}" id="" required="" class="form-control"> 
                     </div>
                 </div> 
             </div>

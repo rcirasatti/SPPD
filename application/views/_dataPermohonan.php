@@ -1202,6 +1202,5 @@ material.filterreset = function(){
 });
 </script>
 <script src="<?= base_url('assets');?>/js/print.min.js"></script>
-<script src="<?= base_url('assets');?>/js/print.js"></script>
 <script src="<?= base_url('assets');?>/js/main.js"></script>
 <!-- <link href="<?= base_url();?>assets/css/print.min.css" rel="stylesheet"> -->

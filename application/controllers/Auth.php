@@ -1,19 +1,24 @@
 <?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 class Auth extends CI_Controller {
 
+	public function __construct() {
+		parent::__construct();
+		$this->load->helper('configsession');
+	}
+
 	public function index() {
 		$this->load->view('loginnew');
 	}
 
 	public function cek_login() {
-		$data = array('USERNAME' => $this->input->post('USERNAME', TRUE),
-			'PASSWORD' => $this->input->post('PASSWORD', TRUE)
-		);
+		$username = (string) $this->input->post('USERNAME');
+		$password = (string) $this->input->post('PASSWORD');
 		$this->load->model('Auth_model'); // load Auth_model
 
-		$hasil = $this->Auth_model->cek_user($data);
+		$hasil = $this->Auth_model->cek_user($username);
 		// print_r($hasil);die();
-		if ($hasil->num_rows() == 1) {
+		if ($hasil->num_rows() == 1 && password_verify($password, $hasil->row()->PASSWORD)) {
+			$this->session->sess_regenerate(TRUE);
 
 			foreach ($hasil->result() as $sess) {
 				// set session data
@@ -21,12 +26,12 @@ class Auth extends CI_Controller {
 				$sess_data['NAMALENGKAP'] = $sess->NAMALENGKAP;
 				$sess_data['USERNAME'] = $sess->USERNAME;
 				$sess_data['IDUSER'] = $sess->IDUSER;
+				$sess_data['IDPENGGUNA'] = $sess->IDPENGGUNA;
 				$sess_data['IDLEVEL'] = $sess->IDLEVEL;
 				$sess_data['LEVEL'] = $sess->LEVEL;
 				$sess_data['JABATAN'] = $sess->JABATAN;
 				$sess_data['GMAIL'] = $sess->GMAIL;
 				$this->session->set_userdata($sess_data);
-				$data['sess_data'] = $this->Auth_model->tampil_data($this->session->userdata('id'));
 			}
 			redirect('Welcome');
 		}
@@ -36,10 +41,10 @@ class Auth extends CI_Controller {
 	}
 	function getDataDiajukan(){
 		$this->load->model('Auth_model'); // load Auth_model
-		$data = json_decode(file_get_contents('php://input'), true);
-		// print_r($data);die();
-		if ($data['level']=='PEMOHON') {
-		$res = $this->Auth_model->getDiajukan($data['idpemohon']); 
+		cek_login();
+		$session = session();
+		if ($session['LEVEL']=='PEMOHON') {
+		$res = $this->Auth_model->getDiajukan($session['IDPENGGUNA']); 
 		} else{
 		$res = $this->Auth_model->getDiajukanAll(); 
 		}
@@ -47,10 +52,10 @@ class Auth extends CI_Controller {
 	}
 	function getDataDisetujui(){
 		$this->load->model('Auth_model'); // load Auth_model
-		$data = json_decode(file_get_contents('php://input'), true);
-		// print_r($data);die();
-		if ($data['level']=='PEMOHON') {
-		$res = $this->Auth_model->getDisetujui($data['idpemohon']); 
+		cek_login();
+		$session = session();
+		if ($session['LEVEL']=='PEMOHON') {
+		$res = $this->Auth_model->getDisetujui($session['IDPENGGUNA']); 
 		} else{
 		$res = $this->Auth_model->getDisetujuiAll(); 
 		}
@@ -58,10 +63,10 @@ class Auth extends CI_Controller {
 	}
 	function getDataDilaksanakan(){
 		$this->load->model('Auth_model'); // load Auth_model
-		$data = json_decode(file_get_contents('php://input'), true);
-		// print_r($data);die();
-		if ($data['level']=='PEMOHON') {
-		$res = $this->Auth_model->getDilaksanakan($data['idpemohon']); 
+		cek_login();
+		$session = session();
+		if ($session['LEVEL']=='PEMOHON') {
+		$res = $this->Auth_model->getDilaksanakan($session['IDPENGGUNA']); 
 		} else{
 		$res = $this->Auth_model->getDilaksanakanAll(); 
 		}
@@ -69,10 +74,10 @@ class Auth extends CI_Controller {
 	}
 	function getDataDitolak(){
 		$this->load->model('Auth_model'); // load Auth_model
-		$data = json_decode(file_get_contents('php://input'), true);
-		// print_r($data);die();
-		if ($data['level']=='PEMOHON') {
-		$res = $this->Auth_model->getDitolak($data['idpemohon']); 
+		cek_login();
+		$session = session();
+		if ($session['LEVEL']=='PEMOHON') {
+		$res = $this->Auth_model->getDitolak($session['IDPENGGUNA']); 
 		} else{
 		$res = $this->Auth_model->getDitolakAll(); 
 		}

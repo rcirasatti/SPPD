@@ -63,7 +63,7 @@
                 }
             } else {
                 swal({ title: "Warning!",
-                    text: "Data Field Nama Sama!",
+                    text: res.result,
                     icon: "warning",
                 });
             }
@@ -99,7 +99,11 @@
         });
     }
     material.edituser = function(id) {
-        ajaxPost("<?php echo site_url('Users/getDataSelect') ?>", {id: id}, function (res) {
+        ajaxPost("<?php echo site_url('Users/getDataSelect') ?>", {idpengguna: id}, function (res) {
+            if (!res.length) {
+                swal({ title: "Warning!", text: "Pengguna ini belum punya akun.", icon: "warning" });
+                return;
+            }
             material.back(0);
             $("input[name=txtIDPENGGUNA]").attr("disabled", true);
             ko.mapping.fromJS(res[0], material.Recordmaterial);
@@ -209,6 +213,7 @@
                                 options: selectJabatan,
                                 optionsText: 'JABATAN',
                                 optionsValue: 'IDJABATAN',
+                                valueAllowUnset: true,
                                 value:IDJABATAN" class="form-control">
                             </select>
                         </div>
@@ -236,7 +241,7 @@
                 <div class="col-md-6 margMin">
                     <div class="form-group ">
                         <label class="control-label">PASSWORD</label>
-                        <input type="password" name="txtPASSWORD" data-bind="value:PASSWORD" id="" required="" class="form-control"> 
+                        <input type="password" autocomplete="new-password" placeholder="Kosongkan jika tidak diubah" name="txtPASSWORD" data-bind="value:PASSWORD" id="" required="" class="form-control"> 
                     </div>
                 </div> 
             </div>

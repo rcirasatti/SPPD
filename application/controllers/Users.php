@@ -6,6 +6,7 @@ class Users extends CI_Controller
 		$this->load->helper(array('text','configsession'));
 		$this->load->model('Users_model'); 
 		cek_login();
+		cek_level('ADMIN');
 	}
 	function index(){
 		$data['title'] = "Data Users"; 
@@ -24,17 +25,21 @@ class Users extends CI_Controller
 	}
 	function getDataSelect(){
 		$data = json_decode(file_get_contents('php://input'), true);
-		$res = $this->Users_model->getUsers($data['id']); 
+		// dari halaman Pengguna, akun dicari lewat IDPENGGUNA (bukan IDUSER)
+		$res = isset($data['idpengguna']) ? $this->Users_model->getUsersPengguna($data['idpengguna']) : $this->Users_model->getUsers($data['id']);
 		echo json_encode($res);
 	}
 	function save(){
 		$data = json_decode(file_get_contents('php://input'), true);
 		$check = $this->Users_model->checkId($data['USERNAME']);
+		if((string) $data['PASSWORD'] === ''){
+			$check = "Password kosong";
+		}
 		if($check == "OK"){
 			$data = array(
 				'IDUSER' =>$data['IDUSER'],
 				'USERNAME' =>$data['USERNAME'],
-				'PASSWORD' =>$data['PASSWORD'],
+				'PASSWORD' =>password_hash($data['PASSWORD'], PASSWORD_DEFAULT),
 				'IDPENGGUNA' =>$data['IDPENGGUNA'],
 				// 'kode_jenis' =>$data['kode_jenis'],
 
@@ -51,10 +56,17 @@ class Users extends CI_Controller
 			'IDUSER' =>$data['IDUSER'],
 			'USERNAME' =>$data['USERNAME'],
 			'PASSWORD' =>$data['PASSWORD'],
-			'IDPENGGUNA' =>$data['IDPENGGUNA'],
+			// pemilik akun (IDPENGGUNA) tidak boleh berubah saat edit
 				// 'kode_jenis' =>$data['kode_jenis'],
 		);
+		// password kosong = tidak diubah
+		if((string) $data['PASSWORD'] === ''){
+			unset($data['PASSWORD']);
+		} else {
+			$data['PASSWORD'] = password_hash($data['PASSWORD'], PASSWORD_DEFAULT);
+		}
 		$this->Users_model->updateUsers($data);
+		unset($data['PASSWORD']);
 		// }
 
 		$res = array("result" => $data); echo json_encode($res);
@@ -69,7 +81,14 @@ class Users extends CI_Controller
 			'PASSWORD' =>$data['PASSWORD'],
 				// 'kode_jenis' =>$data['kode_jenis'],
 		);
+		// password kosong = tidak diubah
+		if((string) $data['PASSWORD'] === ''){
+			unset($data['PASSWORD']);
+		} else {
+			$data['PASSWORD'] = password_hash($data['PASSWORD'], PASSWORD_DEFAULT);
+		}
 		$this->Users_model->updateUsers($data);
+		unset($data['PASSWORD']);
 		// }
 
 		$res = array("result" => $data); echo json_encode($res);

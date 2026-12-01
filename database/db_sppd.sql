@@ -237,7 +237,7 @@ INSERT INTO `tb_urut` (`idurut`, `namaForm`, `noUrut`) VALUES
 CREATE TABLE `users` (
   `IDUSER` int(11) NOT NULL,
   `USERNAME` varchar(20) NOT NULL,
-  `PASSWORD` varchar(50) NOT NULL,
+  `PASSWORD` varchar(255) NOT NULL,
   `IDPENGGUNA` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -246,12 +246,12 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`IDUSER`, `USERNAME`, `PASSWORD`, `IDPENGGUNA`) VALUES
-(1, 'admin', 'admin', 1),
-(2, 'petugas', 'petugas', 2),
-(3, 'pemohon', 'pemohon', 3),
-(4, 'rosan', 'rosan', 4),
-(5, 'maul', 'maul', 5),
-(6, 'laily', 'laily', 6);
+(1, 'admin', '$2y$10$0yzYCqENPhMbkiKRt.4Dk.tNvTSeMtEvEYdxmC0VzAjiymmoMvZ/K', 1),
+(2, 'petugas', '$2y$10$VHdUANZmG8WrBqc5q0FCjOhIRhgYSc0sIRqxxDdHF5.2fGc7vUOiy', 2),
+(3, 'pemohon', '$2y$10$uusrHVLHCxWoztoONSFm4ei6upH8SsEaxEMPWeK9b3i/z9U6E3Yam', 3),
+(4, 'rosan', '$2y$10$6SbBaAjOccNF3DQ3d26.Fe0VfzpzjkiOZ42korrBK3P4PymO1ynAu', 4),
+(5, 'maul', '$2y$10$zpUghbt1IQvjNXAb57WOoOkwxzO.tT7Q6TyG5Ir8kNsRfnrA6RtGG', 5),
+(6, 'laily', '$2y$10$Zxo7dPy3udcalSwtaHT3iekreyUF3RvMnGMNnw5ryFsYMAt.vRdP6', 6);
 
 --
 -- Indexes for dumped tables

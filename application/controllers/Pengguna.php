@@ -6,6 +6,7 @@ class Pengguna extends CI_Controller
 		$this->load->helper(array('text','configsession'));
 		$this->load->model('Pengguna_model');
 		cek_login();
+		cek_level('ADMIN');
 	}
 	function index(){
 		$data['title'] = "Data Pengguna";
@@ -30,6 +31,9 @@ class Pengguna extends CI_Controller
 	function save(){
 		$data = json_decode(file_get_contents('php://input'), true);
 		$check = $this->Pengguna_model->checkId($data['NAMALENGKAP']);
+		if(empty($data['IDJABATAN']) || ! $this->Pengguna_model->jabatanAda($data['IDJABATAN'])){
+			$check = "Jabatan belum dipilih";
+		}
 		if($check == "OK"){
 			$data = array(
 				'IDPENGGUNA'  =>$data['IDPENGGUNA'],
@@ -60,6 +64,10 @@ class Pengguna extends CI_Controller
 			'IDJABATAN'   =>$data['IDJABATAN'],
 			'KETERANGAN'  =>$data['KETERANGAN'],
 		);
+		// jabatan kosong/tidak valid = tidak diubah
+		if(empty($data['IDJABATAN']) || ! $this->Pengguna_model->jabatanAda($data['IDJABATAN'])){
+			unset($data['IDJABATAN']);
+		}
 		$this->Pengguna_model->updatePengguna($data);
 		// }
 

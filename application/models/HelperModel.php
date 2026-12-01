@@ -1,7 +1,7 @@
 <?php class HelperModel extends CI_Model{
 	public function getDataUrut($namaForm){
-		$sql = "SELECT * FROM tb_urut WHERE namaForm='$namaForm' ";
-		$query = $this->db->query($sql); return $query->result();
+		$sql = "SELECT * FROM tb_urut WHERE namaForm=? ";
+		$query = $this->db->query($sql, array($namaForm)); return $query->result();
 	}
 	public function updateDataUrut($namaForm, $noUrut){
 		$this->db->where('namaForm',$namaForm);
@@ -15,9 +15,9 @@
 		INNER JOIN tb_menujabatan as tmj on tmj.menuid = m1.menuid
 		INNER JOIN jabatan as tj on tj.ID = tmj.JABATANID
 		WHERE tmj.`status`= 'YES' AND m1.menuparentid=m1.menuparentid
-		AND tj.ID = '$idjabatan' AND m1.menuparentid='0'
+		AND tj.ID = ? AND m1.menuparentid='0'
 		GROUP BY m1.menuid ORDER BY m1.sort ASC ";
-		$query = $this->db->query($parent); return $query->result();
+		$query = $this->db->query($parent, array($idjabatan)); return $query->result();
 	}
 
 }?>

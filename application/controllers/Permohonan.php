@@ -38,31 +38,48 @@ class Permohonan extends CI_Controller
 			$res = $this->Permohonan_model->getDataPermohonan($data); echo json_encode($res);
 		}
 	}
+	// Pemohon hanya boleh memakai identitasnya sendiri, tidak dari kiriman browser
+	private function idPemohon(){
+		$session = session();
+		return $session['LEVEL']=='PEMOHON' ? $session['IDPENGGUNA'] : $_POST['idpemohon'];
+	}
+	// Pemohon hanya boleh membuka permohonan miliknya
+	private function cekPemilik($id){
+		$session = session();
+		$res = $this->Permohonan_model->getPermohonan($id);
+		if($session['LEVEL']=='PEMOHON' && ($res === array() || $res[0]->IDPENGGUNA != $session['IDPENGGUNA'])){
+			show_error('Anda tidak memiliki akses ke data ini.', 403, 'Akses ditolak');
+		}
+	}
 	function getDataSelect(){
 		$data = json_decode(file_get_contents('php://input'), true);
 		$res = $this->Permohonan_model->getPermohonan($data['id']); 
+		$this->cekPemilik($data['id']);
 		echo json_encode($res);
 	}
 
 	function getDataPrint(){
+		cek_level('ADMIN', 'PETUGAS');
 		$data = json_decode(file_get_contents('php://input'), true);
 		$ress = $this->Permohonan_model->getPrint($data['id']);
 		$br = strtotime($ress['TGL_BERANGKAT']);
 		$kb = strtotime($ress['TGL_KEMBALI']);
 		$diff= $kb-$br;
-		 $hari = floor($diff / (1000 * 3600 * 24)) + 1 . ' Hari'; // Umur anda dalam hitungan hari
+		 $hari = round($diff / (3600 * 24)) + 1 . ' Hari'; // lama perjalanan, tanggal berangkat ikut dihitung
 		 $res = array('data' => $ress, 'hari' => $hari,);
 		// print_r($hari);die();
 		 echo json_encode($res);
 		}
 		function cetak()
 		{
+			cek_level('ADMIN', 'PETUGAS');
 			$data = json_decode(file_get_contents('php://input'), true);
 			$res = $this->Permohonan_model->getPermohonan($data['id']); 
 		// $cetak= json_encode($res);
 			$this->load->view('cetak',$res);
 		}
 		function save(){
+			cek_level('ADMIN', 'PEMOHON');
 			$data = json_decode(file_get_contents('php://input'), true);
 			$date = date("Y-m-d");
 			$check = $this->Permohonan_model->checkId($_POST['JUDUL']);
@@ -79,7 +96,7 @@ class Permohonan extends CI_Controller
 				$data = array(
 					'IDPERMOHONAN' =>generateKodeForm('PM','tambah'),
 					'JUDUL' =>$_POST['JUDUL'],
-					'IDPEMOHON' =>$_POST['idpemohon'],
+					'IDPEMOHON' =>$this->idPemohon(),
 					'TUJUAN' =>$_POST['TUJUAN'],
 					'TGL_BERANGKAT' =>$_POST['TGL_BERANGKAT'],
 					'TGL_KEMBALI' =>$_POST['TGL_KEMBALI'],
@@ -99,6 +116,7 @@ class Permohonan extends CI_Controller
 			$res = array("result" => $check); echo json_encode($res);
 		}
 		function savePerintah(){
+			cek_level('ADMIN', 'PETUGAS');
 			$data = json_decode(file_get_contents('php://input'), true);
 			$date = date("Y-m-d");
 		// print_r($data);die();
@@ -141,9 +159,10 @@ class Permohonan extends CI_Controller
 			$res = array("result" => $data); echo json_encode($res);
 		}
 		function saveLaporan(){
+			cek_level('ADMIN', 'PEMOHON');
+			$this->cekPemilik($_POST['IDPERMOHONAN']);
 			$data = json_decode(file_get_contents('php://input'), true);
 			$date = date("Y-m-d");
-		// print_r($data);die();
 
 		// configurasi Upload
 			$config['upload_path'] = 'upload/';
@@ -156,7 +175,7 @@ class Permohonan extends CI_Controller
 			$insertLaporan = array(
 				'IDLAPDINAS' =>generateKodeForm('LD','tambah'),
 				'DESKRIPSI' =>$_POST['DESKRIPSI'],
-				'IDPELAPOR' =>$_POST['idpemohon'],
+				'IDPELAPOR' =>$this->idPemohon(),
 				'IDPERINTAH' =>$_POST['IDPERMOHONAN'],
 				'INSERT_AT' =>$date,
 			);
@@ -175,6 +194,7 @@ class Permohonan extends CI_Controller
 			$res = array("result" => $data); echo json_encode($res);
 		}
 		function update(){
+			cek_level('ADMIN');
 			$data = json_decode(file_get_contents('php://input'), true);
 
 			// configurasi Upload
@@ -206,6 +226,7 @@ class Permohonan extends CI_Controller
 			$res = array("result" => $data); echo json_encode($res);
 		}
 		function setuju(){
+			cek_level('ADMIN', 'PETUGAS');
 			$data = json_decode(file_get_contents('php://input'), true);
 			$s= session();
 		// print_r($s);die();
@@ -223,6 +244,7 @@ class Permohonan extends CI_Controller
 			echo json_encode($res);
 		}
 		function tolak(){
+			cek_level('ADMIN', 'PETUGAS');
 			$data = json_decode(file_get_contents('php://input'), true);
 			$s= session();
 			$date = date("Y-m-d");
@@ -238,6 +260,7 @@ class Permohonan extends CI_Controller
 			echo json_encode($res);
 		}
 		function delete(){
+			cek_level('ADMIN');
 			$data = json_decode(file_get_contents('php://input'), true);
 			$data = array( 'IDPERMOHONAN' => $data['id']);
 			$res = $this->Permohonan_model->deletePermohonan($data); echo $res;
