@@ -1,0 +1,17 @@
+NAMA	: RUCIRASATTI NARISWANA
+KELAS	: XII RPL C / 22
+
+Deskripsi Project :
+   Project yang saya buat adalah Surat Permohonan Perjalanan Dinas.
+Saya menggunakan framework CodeIgniter3. Terdapat 3 level pada project 
+saya, yang pertama adalah : 
+	- Pemohon (Anggota).
+		Pemohon/Anggota ini hanya dapat mengajukan Permohonan SPPD serta mengisi
+	    laporan apabila Perjalanan dinas telah selesai dilaksanakan. 
+	- Petugas
+		Petugas bertugas untuk menyetujui permohonan yg telah dibuat dan menerbitkan
+	    surat SPPD. Pada laporan terdapat fitur cetak untuk arsip Perjalanan Dinas
+	    yang telah dilaksanakan
+	- Admin
+		Pada admin terdapat menu untuk menambah nama-nama petugas serta membuat akun.
+	    Fitur pada admin mencakup seluruh fitur pada Pemohon dan Anggota

@@ -1,0 +1,42 @@
+h2,h1,h3{ padding:0;margin:0;}
+h1 {font-size:22px;font-weight:bold}
+h2 {font-size:22px;font-weight:normal}
+#wrapper {
+	width:780px;
+	margin:0 auto;
+	font-size:15px;
+}
+#ol {margin:0}
+#logo {
+	width:95px;
+	float:left;	
+	margin-bottom:8px;
+}
+hr{border-bottom: 5px double #000;clear:both}
+#cop {
+	float:left;width:600px;text-align:center;
+}
+#header {clear:both;text-align:center;}
+p.no{margin-top: 2px;margin-bottom: : 20px;color: #4e565a  !important;text-align:center;}
+#garis1{border-top:double 5px #000000;border-bottom:1px solid #000}
+#garis2 {border-bottom:1px solid #000}
+#garis3{border-bottom:3px solid #000}
+#g4{border-right:1px solid #000}
+#table {
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 10pt;
+	border-width: 1px;
+	border-style: solid;
+	border-color: #000;
+	border-collapse: collapse;
+	margin: 10px 0px;
+}
+#table td{
+	padding: 0.4em;
+	border-right:1px solid #000;
+}
+
+.style1 {font-size: 16
+}
+.style2 {	font-size: 24px; margin-top:20px;
+}

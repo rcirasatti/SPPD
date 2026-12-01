@@ -1,0 +1,23 @@
+td.tes{
+	padding: 0px !important;
+}
+button.btn.btn-sm.btn-info{
+	margin-top: 10px !important;
+	margin-bottom: 10px !important;
+}
+button.btn.btn-sm.btn-danger{
+	margin-top: 10px !important;
+	margin-bottom: 10px !important;
+}
+button.btn.btn-sm.btn-outline-primary{
+	margin-top: 20px !important;
+}
+button.btn.btn-sm.btn-outline-dark{
+	margin-top: 5px !important;
+}
+button.btn.btn-sm.btn-outline-dark.p{
+	margin-top: 20px !important;
+
+}
+
+/*cetak*/
